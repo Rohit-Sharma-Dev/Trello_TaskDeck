@@ -1,0 +1,123 @@
+.board-view {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.board-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.board-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  flex-shrink: 0;
+}
+
+.board-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.board-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+}
+.board-title:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.15);
+}
+.board-title:hover .board-title-edit-hint {
+  opacity: 1;
+}
+
+.board-title-edit-hint {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  color: rgba(255,255,255,0.6);
+}
+
+.board-title-input {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  font-family: inherit;
+  outline: none;
+  min-width: 200px;
+}
+.board-title-input:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.board-header-stats {
+  display: flex;
+  gap: 14px;
+}
+
+.board-stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  background: rgba(0,0,0,0.2);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ─── Lists Container ─────────────────────────────────────── */
+.board-lists-container {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+  padding: 16px 20px 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: flex-start;
+}
+
+.board-lists-container::-webkit-scrollbar {
+  height: 8px;
+}
+.board-lists-container::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+  border-radius: var(--radius-full);
+}
+.board-lists-container::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-full);
+}
+.board-lists-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.35);
+}

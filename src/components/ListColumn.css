@@ -1,0 +1,198 @@
+.list-column {
+  width: 280px;
+  min-width: 280px;
+  max-height: calc(100vh - var(--navbar-height) - 120px);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition-base), transform var(--transition-fast);
+  flex-shrink: 0;
+  animation: slideInRight var(--transition-base) both;
+}
+.list-column.is-dragging {
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(79, 142, 247, 0.3);
+  transform: rotate(1.5deg);
+}
+
+/* ─── Header ────────────────────────────────────────────── */
+.list-header {
+  padding: 12px 12px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: grab;
+  flex-shrink: 0;
+}
+.list-header:active {
+  cursor: grabbing;
+}
+
+.list-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.list-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.list-title:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.1);
+}
+
+.list-count {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 1px 7px;
+  flex-shrink: 0;
+}
+
+.list-title-input {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-family: inherit;
+  outline: none;
+  flex: 1;
+  width: 100%;
+}
+
+.list-header-actions {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ─── Context Menu ──────────────────────────────────────── */
+.list-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: #1a2540;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  min-width: 180px;
+  z-index: 50;
+  padding: 4px;
+  backdrop-filter: blur(12px);
+}
+
+.list-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all var(--transition-fast);
+}
+.list-menu-item:hover {
+  background: var(--glass-hover);
+  color: var(--text-primary);
+}
+.list-menu-item.danger {
+  color: #f87171;
+}
+.list-menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.list-menu-divider {
+  height: 1px;
+  background: var(--glass-border);
+  margin: 4px 0;
+}
+
+/* ─── Cards Container ───────────────────────────────────── */
+.list-cards {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 4px;
+  transition: background var(--transition-fast);
+  border-radius: var(--radius-sm);
+}
+.list-cards.drag-over {
+  background: rgba(79, 142, 247, 0.05);
+}
+
+/* ─── Add Card ──────────────────────────────────────────── */
+.add-card-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.add-card-btn:hover {
+  background: rgba(79, 142, 247, 0.08);
+  color: var(--accent-blue);
+}
+
+.add-card-form {
+  padding: 8px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--glass-border);
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-card-textarea {
+  font-size: 13px;
+  min-height: 60px;
+  resize: none;
+}
+
+.add-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

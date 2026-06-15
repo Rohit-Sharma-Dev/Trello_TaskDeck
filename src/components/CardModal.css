@@ -1,0 +1,355 @@
+.card-modal {
+  width: 100%;
+  max-width: 760px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin: auto;
+  animation: scaleIn 200ms both;
+  background: rgba(14, 21, 38, 0.92) !important;
+  border: 1px solid var(--glass-border);
+}
+
+/* ─── Header ────────────────────────────────────────────── */
+.modal-header {
+  padding: 24px 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.modal-header-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(79, 142, 247, 0.1);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.modal-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.modal-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  line-height: 1.3;
+  word-break: break-word;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  margin-left: -8px;
+}
+.modal-title:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--glass-border);
+}
+
+.modal-title-input {
+  width: 100%;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius-sm);
+  padding: 4px 8px;
+  font-family: inherit;
+  outline: none;
+  resize: none;
+  box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.15);
+}
+
+.modal-list-name {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  padding-left: 2px;
+}
+.modal-list-name span {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+.modal-close:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* ─── Body ──────────────────────────────────────────────── */
+.modal-body {
+  display: flex;
+  gap: 24px;
+  padding: 20px 24px 28px;
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+}
+
+/* ─── Main ──────────────────────────────────────────────── */
+.modal-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+.modal-section-header h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+/* Labels display */
+.modal-labels-display {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.modal-label-chip {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Description */
+.modal-desc-display {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.7;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 72px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.modal-desc-display.empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.modal-desc-display:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.modal-desc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ─── Checklist ─────────────────────────────────────────── */
+.checklist-progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  background: rgba(79, 142, 247, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.checklist-progress {
+  height: 5px;
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.checklist-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+  group: true;
+}
+.checklist-item:hover {
+  background: rgba(255,255,255,0.04);
+}
+.checklist-item:hover .checklist-delete {
+  opacity: 1;
+}
+
+.checklist-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+.checklist-checkbox.done {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+.checklist-checkbox:hover {
+  border-color: var(--accent-blue);
+}
+
+.checklist-text {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-break: break-word;
+  transition: all var(--transition-fast);
+}
+.checklist-text.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.checklist-delete {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.add-check-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-check-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.add-check-btn {
+  align-self: flex-start;
+  font-size: 12px;
+}
+
+/* ─── Sidebar ───────────────────────────────────────────── */
+.modal-sidebar {
+  width: 190px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-date-input {
+  color-scheme: dark;
+  font-size: 12px;
+  padding: 7px 10px;
+}
+
+.sidebar-clear-btn {
+  font-size: 11px;
+  padding: 5px 10px;
+  align-self: flex-start;
+}
+
+.sidebar-delete-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ─── Label Grid ────────────────────────────────────────── */
+.label-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  transition: all var(--transition-fast);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.label-option:hover {
+  filter: brightness(1.2);
+  transform: translateX(2px);
+}
+.label-option.selected {
+  box-shadow: 0 0 8px rgba(255,255,255,0.1);
+}
